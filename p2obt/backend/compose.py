@@ -7,7 +7,7 @@ from astropy.coordinates import SkyCoord
 
 from ..config.options import OPTIONS
 from .query import query
-from .utils import convert_proper_motions, remove_parenthesis, remove_spaces
+from .utils import convert_proper_motions, cprint, remove_parenthesis, remove_spaces
 
 TEMPLATE_FILE = Path(__file__).parent.parent / "config" / "templates.toml"
 TURBULENCE = {
@@ -74,7 +74,7 @@ def write_ob(ob: dict, ob_name: str, output_dir: Path) -> None:
                 write_dict(obx_file, dictionary)
                 obx_file.write("\n\n")
 
-    print(f"Created OB: '{ob_name}'.")
+    cprint(f"Created OB: '{ob_name}'.", "green")
 
 
 # TODO: 'add_space' makes to many spaces. Fix at some point.
