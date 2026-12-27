@@ -16,7 +16,7 @@ from .backend.parse import (
     parse_run_prog_id,
 )
 from .backend.upload import create_remote_container, get_remote_run, login, upload_ob
-from .backend.utils import create_night_plan_dict
+from .backend.utils import cprint, create_night_plan_dict
 
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 
@@ -121,7 +121,7 @@ def create_ob(
             write_ob(ob, set_ob_name(target, ob_kind, sci_name, tag), output_dir)
 
     except KeyError:
-        print(f"Failed creating OB '{target}'! See 'p2obt.log'.")
+        cprint(f"Failed creating OB '{target}'! See 'p2obt.log'.", "red")
         logging.error(f"Failed creating OB '{target}'!", exc_info=True)
 
 

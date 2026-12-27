@@ -1,7 +1,36 @@
+import os
 import re
+import sys
 from typing import Any
 
 import astropy.units as u
+
+_ANSI_COLORS = {
+    "black": 30,
+    "red": 31,
+    "green": 32,
+    "yellow": 33,
+    "blue": 34,
+    "magenta": 35,
+    "cyan": 36,
+    "white": 37,
+}
+
+
+def cprint(message: str, color: str) -> None:
+    """Print a message in the given ANSI foreground color.
+
+    Redirected output and terminals with ``NO_COLOR`` set to a nonempty value
+    or ``TERM=dumb`` receive plain text.
+    """
+    code = _ANSI_COLORS.get(color)
+    if code is None:
+        raise ValueError(f"Unknown console color: {color!r}")
+
+    if sys.stdout.isatty() and not os.getenv("NO_COLOR") and os.getenv("TERM") != "dumb":
+        message = f"\x1b[{code}m{message}\x1b[0m"
+
+    print(message)
 
 
 def replace_elements(
